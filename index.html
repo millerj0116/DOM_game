@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>DOOM</title>
+
+    <style type="text/css">
+    body {
+      font-family: Verdana;
+      background-image: url(images/index_bg.jpg);
+      font-family: 'DooM';
+      color: red;
+    }
+    @font-face{
+      font-family: 'DooM';
+      src: url(DooM.ttf);
+    }
+    h1{
+      text-align: center;
+      width: 250px;
+      height: 196px;
+      text-indent: -9999px;
+      margin: 0 auto;
+      background-image: url(images/dom.png);
+    }
+    #main_menu h2{
+      text-align: center;
+      margin-bottom: 100px;
+    }
+    h2{
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    h3, h4{
+      text-align: center;
+      font-size: 24px;
+      margin-bottom: 25px;
+      color: orange;
+    }
+    #menu{
+      width: 400px;
+      text-align: center;
+      margin: 0 auto;
+    }
+    #controls{
+      width: 600px;
+      margin: 0 auto;
+      display: none;
+    }
+    ul{
+    }
+    li{
+      list-style-type: none;
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+    li a{
+      color: red;
+      text-decoration: none;
+    }
+    li a:hover, li:hover{
+      color: orange;
+      cursor: pointer;
+    }
+    p{
+      font-family: sans-serif;
+      font-weight: bold;
+      font-size: 18px;
+      color: white;
+    }
+    .btm{
+      color: red;
+      cursor: pointer;
+    }
+    .btm:hover{
+      color: orange;
+    }
+    .mechanic {
+      clear: both;
+      margin-bottom: 45px;
+    }
+    .mechanic img {
+      float: left;
+      padding: 0 20px 20px 0;
+    }
+    .cache{
+      display: none;
+    }
+    #issues, #credits{
+      width: 700px;
+      margin: 0 auto;
+      display: none;
+    }
+    </style>
+  </head>
+  <body>
+    <img class='cache' src="images/lvl/cutscene_1.gif">
+    <img class='cache' src="images/lvl/cutscene_2.gif">
+    <img class='cache' src="images/lvl/cutscene_3.gif">
+
+
+    <div id="main_menu">
+    <h1>DOOM</h1>
+    <h2>The Browser Based Point-And-Click DOOM Game!</h2>
+
+    <div id="menu">
+      <ul>
+        <li class="start"><a href="dom_v5.html">Start Game</a></li>
+        <li class="controls">Controls</li>
+        <li class="bug">Bugs and Issues</li>
+        <li class="credits">Credits</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="controls">
+    <h2>How To Play:</h2>
+    <h3>The rules are simple: STAY ALIVE!</h3>
+    <h3>Basic Controls:</h3>
+
+    <div class="mechanic">
+      <img src="images/move_control.gif">
+      <p>1. Use the mouse to move your pistol and crosshair around the stage.</p>
+  </div>
+
+    <div class="mechanic">
+      <img src="images/shoot_control.gif">
+    <p>2. As imps appear, blast them by clicking on them.</p>
+  </div>
+
+  <div class="mechanic">
+    <img src="images/health.png">
+    <img src="images/ammo_box.png">
+    <p>3. Health and Ammo will appear on the stage. Click them to gain resources.</p>
+  </div>
+
+    <h4>Mechanics:</h4>
+    <div class="mechanic">
+      <img src="images/hitbox.jpg">
+    <p>Your hand is your "hitbox". As imps throw fireballs at you, move your mouse to dodge them.</p>
+  </div>
+
+  <div class="mechanic">
+    <img src="images/time.jpg">
+    <p>Enemies will come in waves. Survive for the time of the wave to progress to the next wave.</p>
+  </div>
+
+  <div class="mechanic">
+    <img src="images/death.jpg">
+    <p>When your health reaches 0, the game will be over.</p>
+    <p>In addition, if you run out of ammo, the game will be over as well.</p>
+  </div>
+  <p>Try to keep a healthy stock of health and ammo at all times.</p>
+
+    <h3 class="btm">Back to Menu</h3>
+  </div>
+
+<div id="issues">
+<h3>Known issues and bugs.</h3>
+<p>This is a list of current issues and bugs I am looking into. The game still has a long way to go, so don't be too harsh!</p>
+
+<p>1. The small "cutscenes" at the end of each wave need some work. They load extremely slow, but it does not affect gameplay.</p>
+
+<p>2. Imps and items will spawn "out of bounds" on some levels. I.E. they will spawn in/on a wall instead of the opening of the level. Again, it's not a game changer, but it is pretty silly.</p>
+
+<p>3. If you dodge a fireball and move too quickly toward the area you dodged, the hitbox will still register a hit, due to the fireball still being underneath the hud. So for now, don't be so quick to move after a dodge.</p>
+
+<p>Finally, the game is still not fully finished. There will be a few more waves added, and an ability to actually win by flipping a switch at the end.</p>
+
+<p>As it stands, it's a mixture between a small story level and an arcade mode. Eventually, there will be the ability to switch between both modes. The arcade mode will give you endless waves until you lose.</p>
+
+<h3 class="btm">Back to Menu</h3>
+</div>
+
+<div id="credits">
+<h3>Game Created by Jeff Miller</h3>
+<p>This is a fan-made game for a Javascript/jQuery class project. All sprites, artwork, sounds and assets belong to id Software and Doom.</p>
+
+<h3 class="btm">Back to Menu</h3>
+</div>
+
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+<script type="text/javascript">
+function playSound(track, vol){
+var tempSound = track.cloneNode(); //duplicates any object including HTML objects
+tempSound.volume = vol;
+	tempSound.play();
+}
+var select = new Audio('sound/select.wav');
+var deselect = new Audio('sound/deselect.wav');
+
+$('.start').click( function(){
+  playSound(select, 1);
+})
+
+$('.controls').click( function(){
+  playSound(select, 1);
+  $('#menu').hide();
+  $('#controls').show();
+  $('.btm').click( function(){
+    playSound(deselect, 1)
+    $('#controls').hide();
+    $('#menu').show();
+  })
+})
+
+$('.bug').click( function(){
+  playSound(select, 1);
+  $('#menu').hide();
+  $('#issues').show();
+  $('.btm').click( function(){
+    playSound(deselect, 1)
+    $('#issues').hide();
+    $('#menu').show();
+  })
+})
+
+$('.credits').click( function(){
+  playSound(select, 1);
+  $('#menu').hide();
+  $('#credits').show();
+  $('.btm').click( function(){
+    playSound(deselect, 1)
+    $('#credits').hide();
+    $('#menu').show();
+  })
+})
+
+
+
+</script>
+
+
+  </body>
+</html>
